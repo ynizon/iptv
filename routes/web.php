@@ -31,8 +31,6 @@ Route::get('/', function () {
 });
 
 Route::get('/tv/{token}', [SearchController::class, 'tv']);
-// The stream links given to the players: the token stands for the user, the provider url stays hidden
-Route::get('/s/{token}/{file}', [SearchController::class, 'stream'])->where('file', '[0-9]+(\.[A-Za-z0-9]+)?')->name('stream');
 Route::get('/download/iptvreg', [SearchController::class, 'iptvreg']);
 Route::get('/download/iptvsh', [SearchController::class, 'iptvsh']);
 Route::get('/download/iptvdesktop', [SearchController::class, 'iptvdesktop']);

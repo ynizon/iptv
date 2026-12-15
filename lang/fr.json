@@ -462,12 +462,18 @@
     "With the VLC file, check « Always open files of this type » in the downloads of the browser the first time: the next videos open in one click, where you left them.": "Avec le fichier VLC, cochez « Toujours ouvrir les fichiers de ce type » dans les téléchargements du navigateur la première fois : les vidéos suivantes s’ouvrent en un clic, là où vous les aviez laissées.",
     "The iptv:// link needs a small handler, installed once:": "Le lien iptv:// nécessite un petit gestionnaire, à installer une fois :",
     "The last movies and series available": "Les derniers films et séries disponibles",
-    "My play links": "Mes liens de lecture",
-    "The links given to VLC, to the TV or copied go through this site: the address of your provider, with its password, is never shown. They hold your personal key.": "Les liens donnés à VLC, à la TV ou copiés passent par ce site : l’adresse de votre fournisseur, avec son mot de passe, n’apparaît jamais. Ils contiennent votre clé personnelle.",
-    "If you think a link went out, make new links: the previous ones stop working at once (also the TV link).": "Si vous pensez qu’un lien a fuité, créez de nouveaux liens : les précédents cessent aussitôt de fonctionner (le lien TV aussi).",
+    "My TV link": "Mon lien TV",
+    "The links given to VLC or copied are the streams of your provider, played directly. The TV link holds your personal key.": "Les liens donnés à VLC ou copiés sont les flux de votre fournisseur, lus en direct. Le lien TV contient votre clé personnelle.",
+    "If you think the TV link went out, make a new one: the previous one stops working at once.": "Si vous pensez que le lien TV a fuité, créez-en un nouveau : le précédent cesse aussitôt de fonctionner.",
     "Make new links? The previous ones will stop working.": "Créer de nouveaux liens ? Les précédents ne fonctionneront plus.",
     "Make new links": "Créer de nouveaux liens",
     "New links for :name? The previous ones will stop working.": "Nouveaux liens pour :name ? Les précédents ne fonctionneront plus.",
     "Make new links for :name": "Créer de nouveaux liens pour :name",
-    "New links made: the previous ones do not work anymore.": "Nouveaux liens créés : les précédents ne fonctionnent plus."
+    "New links made: the previous ones do not work anymore.": "Nouveaux liens créés : les précédents ne fonctionnent plus.",
+    "Radio": "Radio",
+    "Radios": "Radios",
+    "The main French radios": "Les principales radios françaises",
+    "Listen to :name": "Écouter :name",
+    "This radio cannot be played for now.": "Cette radio ne peut pas être lue pour le moment.",
+    "Played live in this page: the radio goes on while you browse the catalog.": "Écoutées en direct dans la page : la radio continue pendant que vous parcourez le catalogue."
 }

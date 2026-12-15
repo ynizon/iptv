@@ -107,4 +107,16 @@
 .cat-channel-tags{padding:0 2px}
 .cat-channel-tags span{height:20px;font-size:11px}
 .cat-channel-actions{display:flex;justify-content:flex-start;gap:4px}
+/* Radios: the tile plays the radio in the page */
+.catalog button.cat-channel-link{display:flex;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.cat-radio .cat-logo-text{position:relative}
+.cat-radio-state{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:#2B3139;color:#FFFFFF;display:flex;align-items:center;justify-content:center}
+.cat-radio-pause,.cat-radio.playing .cat-radio-play{display:none}
+.cat-radio.playing .cat-radio-pause{display:block}
+.cat-radio.playing .cat-radio-state{background:#F5CD4C;color:#151920}
+.cat-radio.playing .cat-logo{outline:2px solid #F5CD4C;outline-offset:-2px}
+.cat-radio.playing .cat-channel-name{color:#F5CD4C}
+.cat-radio.loading .cat-radio-state{animation:cat-radio-pulse 1s ease-in-out infinite}
+.cat-radio.failed .cat-radio-state{background:#B3261E}
+@keyframes cat-radio-pulse{50%{opacity:.4}}
 .cat-detail-loading{min-height:200px;justify-content:center}

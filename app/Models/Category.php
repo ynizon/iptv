@@ -22,6 +22,8 @@ class Category extends Model
     // or in a "recently added" category of the provider
     public const NEWS = "-4";
     public const NEWS_DAYS = 30;
+    // Virtual category of the French radios (config/radios.php): their own streams, not in the playlist
+    public const RADIO = "-5";
 
     // The main French channels in the TNT order: the names given by the provider, without the quality
     public const MAIN_CHANNELS = [

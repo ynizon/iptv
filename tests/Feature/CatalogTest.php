@@ -196,8 +196,8 @@ class CatalogTest extends TestCase
         $response->assertOk()->assertHeader('Content-Type', 'application/xspf+xml')
             ->assertHeader('Content-Disposition', 'attachment; filename="fast-furious-multi-fhd-2009.xspf"');
         $xml = simplexml_load_string($response->getContent());
-        // The stream link of the site, not the provider url
-        $this->assertSame(url('/s/' . $user->fresh()->tv_token . '/' . $movie->id . '.mkv'), (string) $xml->trackList->track->location);
+        // The stream of the provider itself
+        $this->assertSame($movie->url, (string) $xml->trackList->track->location);
         $this->assertSame('Fast & Furious (MULTI) FHD 2009', (string) $xml->trackList->track->title);
         $this->assertStringContainsString('<vlc:option>start-time=754</vlc:option>', $response->getContent());
 
@@ -205,32 +205,33 @@ class CatalogTest extends TestCase
         $this->assertStringNotContainsString('start-time', $this->get('/play/' . $movie->id)->getContent());
     }
 
-    public function test_the_pages_give_stream_links_of_the_site_not_the_provider_urls(): void
+    public function test_the_pages_give_the_provider_streams_directly(): void
     {
         $movie = $this->url('Alpha (FR) FHD 2024', 'ACTION');
         $channel = $this->url('|FR| TF1 FHD', 'FR TV FULL HD|4K  (France)', ['tvchannel' => 1, 'movie' => 0]);
-        $user = $this->user();
-        $this->actingAs($user);
+        $this->actingAs($this->user());
 
-        $detail = $this->get('/detail/' . $movie->id)->assertOk()->assertDontSee($movie->url, false);
-        $detail->assertSee('iptv://' . url('/s/' . $user->fresh()->tv_token . '/' . $movie->id . '.mkv'), false);
-        $this->post('/search', ['search' => '', 'category' => 'FR TV FULL HD|4K  (France)'])->assertOk()->assertDontSee($channel->url, false);
+        $this->get('/detail/' . $movie->id)->assertOk()->assertSee('iptv://' . $movie->url, false)->assertDontSee('/s/', false);
+        $this->post('/search', ['search' => '', 'category' => 'FR TV FULL HD|4K  (France)'])->assertOk()->assertSee('iptv://' . $channel->url, false);
+        // No more redirect through the site
+        $this->get('/s/x/' . $movie->id . '.mkv')->assertNotFound();
     }
 
-    public function test_a_stream_link_redirects_to_the_provider_until_the_token_changes(): void
+    public function test_the_radio_menu_lists_the_french_radios_with_their_own_streams(): void
     {
-        $movie = $this->url('Alpha (FR) FHD 2024', 'ACTION');
-        $user = $this->user();
-        $token = $user->tvToken();
+        config(['radios' => [
+            ['name' => 'France Inter', 'url' => 'https://icecast.radiofrance.fr/franceinter-midfi.mp3'],
+            ['name' => 'Chérie FM', 'url' => 'https://streaming.nrjaudio.fm/cherie'],
+        ]]);
+        $this->actingAs($this->user());
 
-        // No session: VLC or the TV
-        $this->get('/s/' . $token . '/' . $movie->id . '.mkv')->assertRedirect($movie->url);
-        $this->get('/s/wrong-token/' . $movie->id . '.mkv')->assertNotFound();
-
-        // A link went out: new links
-        $this->actingAs($user)->post('/users/' . $user->id . '/tv-token')->assertRedirect();
-        $this->get('/s/' . $token . '/' . $movie->id . '.mkv')->assertNotFound();
-        $this->get('/s/' . $user->fresh()->tv_token . '/' . $movie->id . '.mkv')->assertRedirect($movie->url);
+        $this->assertStringContainsString('data-category="' . Category::RADIO . '"', (new Categories())->render()->render());
+        $this->post('/search', ['search' => '', 'category' => Category::RADIO])->assertOk()
+            ->assertSee('data-stream="https://icecast.radiofrance.fr/franceinter-midfi.mp3"', false)
+            ->assertSee('Chérie FM');
+        // Searched by name, accents ignored
+        $this->post('/search', ['search' => 'cherie', 'category' => Category::RADIO])->assertOk()
+            ->assertSee('Chérie FM')->assertDontSee('France Inter');
     }
 
     public function test_only_an_admin_makes_new_links_for_another_user(): void

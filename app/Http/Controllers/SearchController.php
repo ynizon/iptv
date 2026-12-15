@@ -19,9 +19,6 @@ class SearchController extends Controller
 {
     public const FILTERS = ["HD", "SD", "UHD" , "FHD"];
 
-    // Token of the stream links of the user
-    protected ?string $token = null;
-
     public function __construct(protected $replaceDns = [])
     {
         // Not the "content" column: it holds the whole M3U file
@@ -52,6 +49,9 @@ class SearchController extends Controller
 
 
     public function search(Request $request) {
+        if ($request->input("category") === Category::RADIO) {
+            return $this->radios((string) $request->input("search"));
+        }
         $formats = $request->input("formats");
         [$urls, $firstEpisodes, $versions] = $this->results((string) $request->input("search"), $request->input("category"), $formats ?: []);
         $seriesTotals = $this->seriesTotals(array_keys($urls["series"]));
@@ -72,6 +72,17 @@ class SearchController extends Controller
         }
 
         return view("search", compact("urls", "firstEpisodes", "versions", "seriesTotals", "warnings"));
+    }
+
+    /**
+     * The French radios, searched by name: played in the page, or sent to the TV
+     */
+    private function radios(string $query) {
+        $radios = array_values(array_filter(config("radios"),
+            fn ($radio) => $query == '' || mb_stripos(Str::ascii($radio["name"]), Str::ascii($query)) !== false));
+        $tvLink = config("app.url") . "/tv/" . Auth::user()->tvToken();
+
+        return view("radios", compact("radios", "tvLink"));
     }
 
     /**
@@ -300,28 +311,11 @@ class SearchController extends Controller
     }
 
     /**
-     * The link given to the players (VLC, TV, copied link): on this site, it redirects to the stream
-     * of the provider, whose url holds the credentials of the subscription. Made with the token
-     * of the user, which can be changed when a link leaked
+     * The link given to the players (VLC, TV, copied link): the stream of the provider itself,
+     * played directly without going through this site
      */
     private function streamLink(Url $url): string {
-        $this->token ??= Auth::user()->tvToken();
-        // With the extension of the stream: some players read it to know the format
-        $extension = pathinfo((string) parse_url($url->url, PHP_URL_PATH), PATHINFO_EXTENSION);
-
-        return route("stream", ["token" => $this->token, "file" => $url->id . ($extension != '' ? "." . $extension : '')]);
-    }
-
-    /**
-     * The stream of a link made by streamLink(): no session needed (VLC, TV), the token stands for the user
-     */
-    public function stream(string $token, string $file) {
-        if (!User::where("tv_token", $token)->exists()) {
-            abort(404);
-        }
-        $url = Url::findOrFail((int) $file);
-
-        return redirect()->away($this->replaceUrlDns($url->url));
+        return $this->replaceUrlDns($url->url);
     }
 
     private function replaceUrlDns($url){
