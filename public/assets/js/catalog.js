@@ -261,7 +261,7 @@ function catalogPlayLink(href, title, id) {
     }
     const [, scheme, stream, start] = match;
     const userAgent = navigator.userAgent;
-    if (/Android/i.test(userAgent)) {
+    if (catalogIsAndroid(userAgent)) {
         // Chrome, Firefox and Samsung Internet give the stream to VLC, or open its page on the Play Store
         return "intent://" + stream + "#Intent;scheme=" + scheme + ";package=org.videolan.vlc;type=video/*;"
             + (parseInt(start, 10) > 0 ? "l.position=" + parseInt(start, 10) * 1000 + ";" : "")
@@ -277,6 +277,20 @@ function catalogPlayLink(href, title, id) {
     }
 
     return null;
+}
+
+// The Android tablets ask for the desktop site by default: their browser then says "X11; Linux x86_64", without
+// "Android". A Linux with a touch screen is taken for one (a Linux computer with a touch screen is rare)
+function catalogIsAndroid(userAgent) {
+    if (/Android/i.test(userAgent)) {
+        return true;
+    }
+    const platform = navigator.userAgentData && navigator.userAgentData.platform;
+    if (platform === "Android") {
+        return true;
+    }
+
+    return /Linux/.test(userAgent) && !/Windows|Macintosh|CrOS/.test(userAgent) && navigator.maxTouchPoints > 1;
 }
 
 // How this computer opens the videos (Settings): "xspf" a VLC playlist file, "protocol" the iptv:// handler
