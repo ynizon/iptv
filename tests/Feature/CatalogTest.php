@@ -220,7 +220,7 @@ class CatalogTest extends TestCase
     public function test_the_radio_menu_lists_the_french_radios_with_their_own_streams(): void
     {
         config(['radios' => [
-            ['name' => 'France Inter', 'url' => 'https://icecast.radiofrance.fr/franceinter-midfi.mp3'],
+            ['name' => 'France Inter', 'url' => 'https://icecast.radiofrance.fr/franceinter-midfi.mp3', 'logo' => 'france-inter.svg'],
             ['name' => 'Chérie FM', 'url' => 'https://streaming.nrjaudio.fm/cherie'],
         ]]);
         $this->actingAs($this->user());
@@ -228,10 +228,20 @@ class CatalogTest extends TestCase
         $this->assertStringContainsString('data-category="' . Category::RADIO . '"', (new Categories())->render()->render());
         $this->post('/search', ['search' => '', 'category' => Category::RADIO])->assertOk()
             ->assertSee('data-stream="https://icecast.radiofrance.fr/franceinter-midfi.mp3"', false)
-            ->assertSee('Chérie FM');
+            ->assertSee('Chérie FM')
+            // Its logo, or its name when it has none
+            ->assertSee('src="/assets/img/radios/france-inter.svg"', false)
+            ->assertSee('<span class="cat-logo cat-logo-text" aria-hidden="true">Chérie FM</span>', false);
         // Searched by name, accents ignored
         $this->post('/search', ['search' => 'cherie', 'category' => Category::RADIO])->assertOk()
             ->assertSee('Chérie FM')->assertDontSee('France Inter');
+    }
+
+    public function test_every_radio_has_its_logo(): void
+    {
+        foreach (config('radios') as $radio) {
+            $this->assertFileExists(public_path('assets/img/radios/' . $radio['logo']), $radio['name']);
+        }
     }
 
     public function test_only_an_admin_makes_new_links_for_another_user(): void

@@ -109,7 +109,9 @@
 .cat-channel-actions{display:flex;justify-content:flex-start;gap:4px}
 /* Radios: the tile plays the radio in the page */
 .catalog button.cat-channel-link{display:flex;background:none;border:0;padding:0;text-align:left;cursor:pointer}
-.cat-radio .cat-logo-text{position:relative}
+/* The logo on white, whole: most of them are dark on a light background */
+.cat-radio-cover{position:relative;display:block}
+.cat-radio-logo{object-fit:contain;background:#FFFFFF;padding:10px 18px;box-sizing:border-box}
 .cat-radio-state{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:#2B3139;color:#FFFFFF;display:flex;align-items:center;justify-content:center}
 .cat-radio-pause,.cat-radio.playing .cat-radio-play{display:none}
 .cat-radio.playing .cat-radio-pause{display:block}

@@ -19,9 +19,13 @@
             @foreach ($radios as $radio)
                 <div class="cat-channel cat-radio" data-stream="{{$radio['url']}}">
                     <button type="button" class="cat-channel-link" onclick="radioToggle(this.parentNode)" aria-label="{{__("Listen to :name", ['name' => $radio['name']])}}">
-                        <span class="cat-logo cat-logo-text" aria-hidden="true">
-                            {{$radio['name']}}
-                            <span class="cat-radio-state">
+                        <span class="cat-radio-cover">
+                            @if (!empty($radio['logo']))
+                                <img class="cat-logo cat-radio-logo" loading="lazy" src="/assets/img/radios/{{$radio['logo']}}" alt="" data-name="{{$radio['name']}}" onerror="catalogLogoMissing(this)">
+                            @else
+                                <span class="cat-logo cat-logo-text" aria-hidden="true">{{$radio['name']}}</span>
+                            @endif
+                            <span class="cat-radio-state" aria-hidden="true">
                                 <svg class="cat-radio-play" width="18" height="18"><use href="#ci-play"/></svg>
                                 <svg class="cat-radio-pause" width="18" height="18"><use href="#ci-pause"/></svg>
                             </span>

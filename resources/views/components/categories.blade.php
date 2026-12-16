@@ -9,7 +9,7 @@
 <li style="cursor: pointer" class="category" title="{{__("The main French channels")}}"
     data-category="{{\App\Models\Category::MAIN_TV}}"> <i class="fa fa-tv"></i> <span >{{__("TV")}}</span></li>
 <li style="cursor: pointer" class="category" title="{{__("The main French radios")}}"
-    data-category="{{\App\Models\Category::RADIO}}"> <i class="fa fa-radio"></i> <span >{{__("Radio")}}</span></li>
+    data-category="{{\App\Models\Category::RADIO}}"> {{-- Font Awesome 6: the radio is not in Font Awesome 4 (class "fa") --}}<i class="fas fa-radio"></i> <span >{{__("Radio")}}</span></li>
 <li style="cursor: pointer" class="category" title="{{__("The last movies and series available")}}"
     data-category="{{\App\Models\Category::NEWS}}"> <i class="fa fa-bolt"></i> <span >{{__("News")}}</span></li>
 <li><br/></li>
