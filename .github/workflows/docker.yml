@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # daily rebuild so the image picks up the latest PHP base image (security fixes);
+  # cron is UTC: 11:00 UTC = 12:00 in Paris in winter, 13:00 in summer
+  schedule:
+    - cron: "0 11 * * *"
 
 jobs:
   build:
@@ -23,6 +27,7 @@ jobs:
         with:
           context: .
           push: true
+          pull: true
           no-cache: true
           tags: |
             ynizon/iptv:latest
