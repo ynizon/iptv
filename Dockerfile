@@ -46,6 +46,9 @@ RUN chmod +x /usr/local/bin/docker-entrypoint.sh /usr/local/bin/docker-start.sh
 VOLUME /data
 
 #Expose the port
+# Watchtower on the NAS redeploys the container when a new image is published
+LABEL com.centurylinklabs.watchtower.enable="true"
+
 EXPOSE 80
 
 ENTRYPOINT ["docker-entrypoint.sh"]
